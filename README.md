@@ -1,88 +1,96 @@
 <h1 align="center">Aman Rajput</h1>
 
-<p align="center">
-  Software Engineer &nbsp;|&nbsp; Distributed Systems &nbsp;|&nbsp; AI Agents &nbsp;|&nbsp; Applied ML
-</p>
+<p align="center"><b>Software Engineer · Distributed Systems · AI Agents · Applied ML</b></p>
+
+<p align="center">I build production-grade systems from scratch.</p>
 
 <p align="center">
-  I build production-grade systems from scratch: message queues, LLM routers, autonomous agents, and edge AI.
+  <a href="https://portfolio-async6.vercel.app"><img src="https://img.shields.io/badge/Portfolio-111827?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/aman-rajput-55a190427/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="mailto:iamanrajput00@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
 </p>
 
-
-[Email](mailto:iamanrajput00@gmail.com) | [LinkedIn](https://www.linkedin.com/in/aman-rajput-55a190427/) 
 ---
 
-## Featured Projects
+## 🚀 Featured Projects
 
-### [FalconQ](https://github.com/YOUR_USERNAME/falconq): Distributed Message Queue with Priority Delivery
-`Go` `Raft` `BadgerDB` `BoltDB` `Consistent Hashing` `Gin`
+### [FalconQ](https://github.com/async-ar15/FalconQ-Distributed-Message-Queue-with-Priority-Based-Messaging) — Distributed Message Queue
+[Code](https://github.com/async-ar15/FalconQ-Distributed-Message-Queue-with-Priority-Based-Messaging) · [Live Demo](https://async-ar15.github.io/FalconQ-Distributed-Message-Queue-with-Priority-Based-Messaging/)  
+`Go` `Raft` `BadgerDB` `Consistent Hashing`
 
-- **Problem:** Critical messages stuck behind bulk traffic (Head-of-Line blocking) in message queues.
-- **Role:** Designed and built the entire broker from scratch in Go.
-- **Solution:** Partition-level Raft consensus, LSM storage, dual-priority engine, leader proxying.
-- **Result:** ~3,200 msg/s, p99 <10ms, ~150ms failover, zero data loss on single-node failure.
+- Stops urgent messages getting stuck behind bulk traffic
+- Built the broker from scratch in Go, solo
+- Priority queues, Raft consensus, partitioning, concurrency
+- **~3,200 msg/s · p99 <10ms · ~150ms failover · zero data loss**
 
-### [ForgeAI](https://github.com/YOUR_USERNAME/forgeai): Adaptive LLM Inference Router
+### [ForgeAI](https://github.com/async-ar15/forge-ai) — Adaptive LLM Inference Router
+[Code](https://github.com/async-ar15/forge-ai) · [Live Demo](https://async-ar15.github.io/forge-ai/)  
 `Python` `FastAPI` `gRPC` `vLLM` `Kafka` `Redis` `Qdrant`
 
-- **Problem:** LLM routing picks only the model, wasting cost on quantization, retrieval, and token budget.
-- **Role:** Built the gateway, policy engine, and retraining loop end-to-end.
-- **Solution:** LinUCB contextual bandit over 81 arms, semantic caching, gRPC microservices, hot-swappable policy.
-- **Result:** Up to 72.9% lower serving cost, <5ms feature extraction, <15ms cache hits.
+- Cuts LLM serving cost beyond simple model selection
+- Built the gateway, policy engine and retraining loop
+- Contextual bandits, semantic caching, microservices, hot-swapping
+- **Up to 72.9% lower cost · <5ms feature extraction · <15ms cache hits**
 
-### [Tensor Titans](https://github.com/YOUR_USERNAME/tensor-titans): Business Entity Resolution at Scale
-`Python` `LightGBM` `Numba` `NLP` `Hungarian Algorithm`
+### [Tensor Titans](https://github.com/async-ar15/business-entity) — Entity Resolution at Scale
+[Code](https://github.com/async-ar15/business-entity) · [Live Demo](https://async-ar15.github.io/business-entity/)  
+`Python` `LightGBM` `Numba` `NLP`
 
-- **Problem:** Matching 2.2M multilingual business records meant ~500B naive comparisons.
-- **Role:** Built the full pipeline: blocking, features, models, thresholding.
-- **Solution:** Sparse inverted-index blocking, 82-feature LightGBM ensemble, context re-ranking, Expected-F0.5.
-- **Result:** 0.987 leaderboard F-score, 98.9% blocking recall, zero LLM dependency.
+- Matches 2.2M multilingual business records without ~500B comparisons
+- Built the full ML pipeline, from blocking to thresholding
+- Sparse indexing, 82 features, ensembles, re-ranking
+- **0.987 leaderboard F-score · 98.9% blocking recall · no LLMs**
 
-### [MIRA](https://github.com/YOUR_USERNAME/mira): Multi-Agent Code Review System
-`Python` `LangGraph` `FastAPI` `Redis` `TimescaleDB` `Gemini` `Next.js`
+### [MIRA](https://github.com/async-ar15/mira) — Multi-Agent Code Review
+[Code](https://github.com/async-ar15/mira) · [Live Demo](https://async-ar15.github.io/mira/)  
+`Python` `LangGraph` `FastAPI` `Redis` `TimescaleDB` `Next.js`
 
-- **Problem:** PR reviews are a team bottleneck and vary in quality from day to day.
-- **Role:** Built the platform end-to-end, from GitHub webhooks to the review dashboard.
-- **Solution:** 4 parallel specialist agents, hybrid vector + keyword retrieval, confidence-gated human escalation.
-- **Result:** Auto-posted line-level GitHub reviews with critical-finding escalation and full audit trail.
+- Removes the pull request review bottleneck
+- Built end to end, from GitHub webhooks to dashboard
+- Parallel agents, hybrid retrieval, human-in-the-loop, audit trail
+- **Automated line-level PR reviews with critical-issue escalation**
 
-### [SICA](https://github.com/YOUR_USERNAME/sica): Self-Improving Autonomous Coding Agent
+### [SICA](https://github.com/async-ar15/sica) — Self-Improving Coding Agent
+[Code](https://github.com/async-ar15/sica) · [Live Demo](https://async-ar15.github.io/sica/)  
 `Python` `Docker` `Tree-sitter` `ChromaDB` `LiteLLM`
 
-- **Problem:** Coding assistants are open-loop: they can't run tests, keep memory, or avoid repeat mistakes.
-- **Role:** Designed and built the agent along with its safety and memory layers.
-- **Solution:** 8-state FSM, Architect/Worker/Judge agents, sandboxed testing, fault localization, failure memory.
-- **Result:** Autonomous bug repair with circuit breakers, $0.50/task budget cap, and iteration limits.
+- Lets coding agents test fixes and learn from failures
+- Designed the agent, safety layer and memory
+- Multi-agent, sandboxing, guardrails, failure memory, fault localization
+- **Autonomous bug repair capped at $0.50 per task**
 
-### [VoidChat](https://github.com/YOUR_USERNAME/voidchat): Zero-Trust In-Browser Edge AI
-`TypeScript` `Next.js` `WebGPU` `WebLLM` `Web Crypto` `IndexedDB`
+### [VoidChat](https://github.com/async-ar15/voidchat) — Private In-Browser AI
+[Code](https://github.com/async-ar15/voidchat) · [Live Demo](https://voidchat-two.vercel.app)  
+`TypeScript` `Next.js` `WebGPU` `WebLLM` `IndexedDB`
 
-- **Problem:** Cloud LLMs bring recurring cost, privacy risk, and no offline access.
-- **Role:** Architected and built all 7 subsystems solo in TypeScript.
-- **Solution:** WebGPU-powered local models, encrypted storage, tiered context engineering, thermal-aware governor.
-- **Result:** Zero servers, zero API cost, 100% offline with 3.8B-8B models on consumer GPUs.
+- Private, offline AI chat with no cloud bill
+- Architected all 7 subsystems solo
+- Edge inference, encryption, context engineering, thermal control
+- **Zero servers · zero API cost · 100% offline · 3.8B–8B models**
 
-### [Synaptic Transmission](https://github.com/YOUR_USERNAME/synaptic-transmission): Autonomous AI Engineering Framework
-`Node.js` `Bash` `Python` `AST Parsing` `Agent Adapters`
+### [Synaptic Transmission](https://github.com/async-ar15/synaptic-transmission) — AI Engineering Framework
+[Code](https://github.com/async-ar15/synaptic-transmission) · [Live Demo](https://async-ar15.github.io/synaptic-transmission/)  
+`Node.js` `Bash` `Python` `AST Parsing`
 
-- **Problem:** LLM agents lose context, approve their own buggy code, and burn budget in loops.
-- **Role:** Designed the framework, the quality gates, and the tooling.
-- **Solution:** Disk-anchored state, maker/checker verification, computed quality gates, dependency graphing.
-- **Result:** <10s cold-session recovery, vendor-agnostic across Claude, Codex, Hermes, and Cursor.
+- Keeps LLM agents from losing context or self-approving bugs
+- Designed the framework, quality gates and tooling
+- Persistent state, maker/checker, quality gates, dependency graphs
+- **<10s session recovery · works with Claude, Codex, Cursor, Hermes**
 
-### [Markup](https://github.com/YOUR_USERNAME/markup): Visual Feedback Loop for AI Coding Agents (MCP)
-`TypeScript` `Node.js` `MCP` `WebSockets` `html2canvas`
+### [Markup](https://github.com/async-ar15/markup) — Visual Feedback for Coding Agents
+[Code](https://github.com/async-ar15/markup) · [Live Demo](https://async-ar15.github.io/markup/)  
+`TypeScript` `Node.js` `MCP` `WebSockets`
 
-- **Problem:** AI coding agents can't see their UI output, so feedback becomes clumsy text.
-- **Role:** Built the open-source MCP server and browser viewer.
-- **Solution:** Live-rendered artifacts, spatial pin annotations, clustered screenshots fed back as multimodal context.
-- **Result:** Agents see annotated UI directly, with ~70% fewer vision tokens than full-page captures.
+- Lets AI coding agents see the UI they build
+- Built the open-source MCP server and browser viewer
+- Live previews, pin annotations, multimodal feedback
+- **~70% fewer vision tokens than full-page screenshots**
 
 ---
 
-## Technical Skills
+## 🛠️ Tech Stack
 
-| Category | Technologies |
+| Area | Tools |
 |---|---|
 | **Languages** | Python, Go, TypeScript, JavaScript, Bash |
 | **AI / ML** | LangGraph, LightGBM, vLLM, WebLLM, ChromaDB, Contextual Bandits, MCP |
@@ -92,9 +100,4 @@
 
 ---
 
-
-## Contact
-
-Open to roles and collaborations in distributed systems, AI agents, and ML engineering.
-
-[Email](mailto:iamanrajput00@gmail.com) | [LinkedIn](https://www.linkedin.com/in/aman-rajput-55a190427/) 
+<p align="center">Open to roles and collaborations in distributed systems, AI agents and ML engineering.</p>
